@@ -22,6 +22,49 @@ button, input {
 p{
   margin-block-start: 0.2em;
 }
+
+/* --- POPUP --- */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+.popup__card{
+  width: 90vw;
+  height: 80vh;
+  background-color: white;
+  border-radius: 20px;
+}
+.popup__arrow{
+  margin: 0.5em 0 0 0;
+  width: 2em;
+}
+.popup__inputs{
+  width: 90%;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  margin: auto;
+}
+.dropimage__container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  width: 100%;
+  height: 50vh;
+  border: 1px solid black;
+  border-style: dashed;
+}
+.popup__img{
+  width: 3em;
+}
+
 /* --- HEADER --- */
 header {
   position: fixed;
@@ -169,7 +212,6 @@ header img {
 main {
   background-color: white;
   width: 100%;
-  padding-bottom: 20em;
 }
 
 /* -- HERO --*/
@@ -525,7 +567,7 @@ footer nav img {
     height: 100vh;
     position: sticky;
     top: 0;
-    padding: 6em 1em 0;
+    padding: 8em 1em 0;
   }
   aside a {
     display: flex;
@@ -540,6 +582,12 @@ footer nav img {
   }
   aside .pagina_actual {
     font-weight: 700;
+  }
+  aside nav{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
   }
   footer {
     display: none;

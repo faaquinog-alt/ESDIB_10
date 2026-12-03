@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #2d2b29;
+        stroke-width: 50px;
+      }
+
+      .cls-2 {
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x="169.28" y="169.28" width="741.45" height="741.45" rx="67.4" ry="67.4"/>
+  <polyline class="cls-1" points="169.28 767.87 375.24 486.38 621.19 752.94 765.19 581.36 910.72 703.91"/>
+  <circle class="cls-1" cx="666.96" cy="382.69" r="103.7"/>
+</svg>

@@ -9,6 +9,29 @@
     <script src="js/index.js" defer></script>
   </head>
   <body>
+    <div class="popup">
+      <div class="popup__card">
+        <div>
+          <a href=""><img class="popup__arrow" src="assets/iconos/arrow_icon.svg" alt=""></a>
+          <hr>
+        </div>
+        <div class="popup__inputs">
+          <div class="dropimage__container">
+            <img class="popup__img" src="assets/iconos/img_icon.svg" alt="">
+            <button>SELECCIONAR DEL DISPOSITIVO</button>
+            <button>O<br>HACER FOTO</button>
+          </div>
+          <input type="text" id="name" name="name" required minlength="4" maxlength="8" size="10" placeholder="cuerpo de texto" />
+          <div><input type="checkbox" id="scales" name="scales" checked />EVENTOS</div>
+          <input type="text" id="name" name="name" required minlength="4" maxlength="8" size="10" placeholder="Ubicación: seleccionar desde google maps" />
+          <div>
+            ETIQUETAS
+            <div class="etiqueta"></div>+
+          </div>
+          <button class="crear_button">PUBLICAR</button>
+        </div>
+      </div>
+    </div>
     <header>
       <img src="assets/iconos/mem_logo.svg" alt="Logo de la web MEM" />
       <div id="searchBar">
@@ -35,6 +58,7 @@
           </div>
         </div>
       </div>
+      
     <main>
       <aside>
       <nav aria-label="Principal">
