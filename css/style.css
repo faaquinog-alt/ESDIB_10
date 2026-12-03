@@ -23,21 +23,58 @@ p{
   margin-block-start: 0.2em;
 }
 
+input{
+  border: none;
+  width: 100%;
+}
+#articles{
+  margin-top: 5em;
+}
 /* --- POPUP --- */
 .popup {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.45);
 }
+.popup:target {
+  display: flex;
+}
+body:has(.popup:target) {
+  overflow: hidden; /* el fondo no se desplaza con el popup abierto */
+}
+/* Capa invisible detrás de la tarjeta: al hacer clic fuera se cierra */
+.popup__fondo {
+  position: absolute;
+  inset: 0;
+}
 .popup__card{
+  position: relative; /* por encima de .popup__fondo */
   width: 90vw;
   height: 80vh;
   background-color: white;
   border-radius: 20px;
+  overflow-y: scroll;
+  /* Scrollbar minimalista */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+}
+.popup__card::-webkit-scrollbar {
+  width: 6px;
+}
+.popup__card::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0; /* respeta las esquinas redondeadas */
+}
+.popup__card::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 100vw;
+}
+.popup__card::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.45);
 }
 .popup__arrow{
   margin: 0.5em 0 0 0;
@@ -64,9 +101,47 @@ p{
 .popup__img{
   width: 3em;
 }
+.popup__checkboxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1em;
+  gap: 8px;
+}
 
+.popup__checkboxes input[type="checkbox"] {
+  margin: 0;
+}
+
+.popup__checkboxes label {
+  line-height: 1;
+}
+.popup__tags{
+  margin-top: 2em;
+}
+.popup__tags > .etiqueta{
+  margin-top: 1em !important;
+}
+.popup__publicar{
+  align-self: flex-end;
+  right: 0;
+  margin: 2em 0 2em !important;
+  padding: 1em 3em !important;
+}
+.popup__inputs textarea{
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 4em;
+  resize: none;         
+  overflow: hidden;    
+  font: inherit;
+  padding: 0.5em;
+  margin-top: 1em;
+  border: none;
+}
 /* --- HEADER --- */
 header {
+  top: 0;
   position: fixed;
   display: flex;
   align-items: center;

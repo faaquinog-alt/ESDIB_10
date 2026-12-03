@@ -29,3 +29,10 @@ document.querySelectorAll('article').forEach((articulo) => {
   track.addEventListener('scroll', marcar, { passive: true });
   marcar();
 });
+
+const textarea = document.querySelector('.popup__inputs textarea');
+
+textarea.addEventListener('input', () => {
+  textarea.style.height = 'auto';
+  textarea.style.height = textarea.scrollHeight + 'px';
+});

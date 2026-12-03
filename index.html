@@ -9,10 +9,11 @@
     <script src="js/index.js" defer></script>
   </head>
   <body>
-    <div class="popup">
+    <div class="popup" id="popup">
+      <a class="popup__fondo" href="#cerrar" aria-label="Cerrar" tabindex="-1"></a>
       <div class="popup__card">
         <div>
-          <a href=""><img class="popup__arrow" src="assets/iconos/arrow_icon.svg" alt=""></a>
+          <a href="#cerrar" aria-label="Cerrar"><img class="popup__arrow" src="assets/iconos/arrow_icon.svg" alt=""></a>
           <hr>
         </div>
         <div class="popup__inputs">
@@ -21,14 +22,14 @@
             <button>SELECCIONAR DEL DISPOSITIVO</button>
             <button>O<br>HACER FOTO</button>
           </div>
-          <input type="text" id="name" name="name" required minlength="4" maxlength="8" size="10" placeholder="cuerpo de texto" />
-          <div><input type="checkbox" id="scales" name="scales" checked />EVENTOS</div>
-          <input type="text" id="name" name="name" required minlength="4" maxlength="8" size="10" placeholder="Ubicación: seleccionar desde google maps" />
-          <div>
-            ETIQUETAS
-            <div class="etiqueta"></div>+
+          <textarea id="name" name="name" placeholder="cuerpo de texto" rows="3"></textarea>
+          <div class="popup__checkboxes"><input type="checkbox" id="scales" name="scales" checked />EVENTO</div>
+          <input style="margin: 0.5em 0 0;" type="text" id="name" name="name" required minlength="4" maxlength="8" size="10" placeholder="Ubicación: seleccionar desde google maps" />
+          <div class="popup__tags">
+            ETIQUETAS <strong>+</strong>
+            <div class="etiqueta"></div>
           </div>
-          <button class="crear_button">PUBLICAR</button>
+          <a href="#cerrar" class="popup__publicar crear_button">PUBLICAR</a>
         </div>
       </div>
     </div>
@@ -39,7 +40,7 @@
         <input type="search" placeholder="Buscar" aria-label="Buscar" />
       </div>
       <div id="iconos__header">
-        <button type="button" class="crear_button">CREAR</button>
+        <a href="#popup" class="crear_button">CREAR</a>
       </div>
     </header>
     <div id="hero">
@@ -49,7 +50,7 @@
   </video>
         <div id="hero_botones">
           <p>CREA<br />EXPLORA<br />CONOCE</p>
-          <button type="button" id="crear_button_header" class="crear_button">EMPEZAR</button>
+          <a href="#popup" id="crear_button_header" class="crear_button">EMPEZAR</a>
           <div id="hero_explorar">
             <p>EXPLORAR</p>
             <hr />
@@ -62,10 +63,10 @@
     <main>
       <aside>
       <nav aria-label="Principal">
-        <a href="#" class="pagina_actual" aria-current="page"><img src="assets/iconos/home_icon.svg" alt="" /><span>Para ti</span></a>
-        <a href="#"><img src="assets/iconos/comunity_icon.svg" alt="" /><span>Conecta</span></a>
-        <a href="#"><img src="assets/iconos/events_icon.svg" alt="" /><span>Eventos</span></a>
-        <a href="#"><img src="assets/iconos/projects_icon.svg" alt="" /><span>Proyectos</span></a>
+        <a href="index.html" class="pagina_actual" aria-current="page"><img src="assets/iconos/home_icon.svg" alt="" /><span>Para ti</span></a>
+        <a href="conecta.html"><img src="assets/iconos/comunity_icon.svg" alt="" /><span>Conecta</span></a>
+        <a href="eventos.html"><img src="assets/iconos/events_icon.svg" alt="" /><span>Eventos</span></a>
+        <a href="proyectos.html"><img src="assets/iconos/projects_icon.svg" alt="" /><span>Proyectos</span></a>
       </nav>
       </aside>
       <div id="articles">
@@ -250,10 +251,10 @@
     </main>
     <footer>
       <nav aria-label="Principal">
-        <a href="#" class="pagina_actual" aria-current="page" aria-label="Para ti"><img src="assets/iconos/home_icon.svg" alt="" /></a>
-        <a href="#" aria-label="Conecta"><img src="assets/iconos/comunity_icon.svg" alt="" /></a>
-        <a href="#" aria-label="Eventos"><img src="assets/iconos/events_icon.svg" alt="" /></a>
-        <a href="#" aria-label="Proyectos"><img src="assets/iconos/projects_icon.svg" alt="" /></a>
+        <a href="index.html" class="pagina_actual" aria-current="page" aria-label="Para ti"><img src="assets/iconos/home_icon.svg" alt="" /></a>
+        <a href="conecta.html" aria-label="Conecta"><img src="assets/iconos/comunity_icon.svg" alt="" /></a>
+        <a href="eventos.html" aria-label="Eventos"><img src="assets/iconos/events_icon.svg" alt="" /></a>
+        <a href="proyectos.html" aria-label="Proyectos"><img src="assets/iconos/projects_icon.svg" alt="" /></a>
       </nav>
     </footer>
     
