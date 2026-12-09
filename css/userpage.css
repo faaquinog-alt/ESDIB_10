@@ -1,0 +1,9 @@
+#articles > div{
+    display: flex;
+    align-items: center;
+}
+
+#articles > div > img{
+    width: 5em;
+    border-radius: 50%;
+}

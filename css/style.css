@@ -1,6 +1,9 @@
 *, *::before, *::after {
   box-sizing: border-box;
 }
+html{
+  
+}
 body {
   margin: 0;
 }
@@ -87,6 +90,7 @@ body:has(.popup:target) {
   align-items: start;
   flex-direction: column;
   margin: auto;
+  padding: 2em 0 0;
 }
 .dropimage__container{
   display: flex;
@@ -365,7 +369,10 @@ h2 {
 article {
   display: flex;
   flex-direction: column;
+  min-height: 10em;
   margin: 3em 0;
+  overflow-x: hidden;
+  align-items: center;
 }
 
 article > :nth-child(1) {
@@ -398,6 +405,7 @@ article > :nth-child(1) {
 }
 
 .article__perfil {
+  overflow-x:visible;
   flex: none;
   width: 10vw;
   display: flex;
@@ -633,6 +641,10 @@ footer nav img {
   width: 2.3em;
 }
 
+.footer__user{
+  border-radius: 50%;
+}
+
 @media (min-width: 840px) {
   main {
     background-color: white;
@@ -768,7 +780,7 @@ footer nav img {
     padding: 0 0.5em 0;
   }
   .article__likes{
-    padding: 0 0 0 0.6em;
+    padding: 1em 0 0 0.6em;
     width: 100%;       /* ocupa todo el ancho para que margin-left:auto empuje a la derecha */
     max-width: 100%;
     flex-direction: row;
