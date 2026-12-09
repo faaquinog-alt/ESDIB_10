@@ -22,7 +22,8 @@ button, input {
 p{
   margin-block-start: 0.2em;
 }
-
+hr{
+}
 input{
   border: none;
   width: 100%;
@@ -364,6 +365,7 @@ h2 {
 article {
   display: flex;
   flex-direction: column;
+  margin: 3em 0;
 }
 
 article > :nth-child(1) {
@@ -377,17 +379,22 @@ article > :nth-child(1) {
   display: flex;
   align-items: flex-start;
   width: 100%;
-  height: 30vh;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
 }
 
-.article__info:has(.leer:checked) {
+/* Solo el texto se recorta; los likes quedan fuera y siempre se ven */
+.article__contenido {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  height: 30vh;
+  overflow: clip; /* clip evita que el texto plegado se desplace solo al coger el foco */
+}
+
+.article__info:has(.leer:checked) .article__contenido {
   height: auto;
   overflow: visible;
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
 .article__perfil {
@@ -396,7 +403,7 @@ article > :nth-child(1) {
   display: flex;
   flex-direction: row;
   justify-content: start;
-  align-items: start;
+  align-items: center;
   padding: 20px 10px 0;
   gap: 10px;
 }
@@ -408,9 +415,10 @@ article > :nth-child(1) {
   flex-direction: column;
   justify-content: start;
   align-items: start;
-  padding: 0 10px 0;
+  padding: 1.5em 2em 0 1em;
   cursor: pointer;
   position: relative;
+  font-size: 0.8rem;
 }
 
 .article__likes {
@@ -419,7 +427,7 @@ article > :nth-child(1) {
   flex-direction: column;
   padding: 20px 10px 0;
   max-width: 20vw;
-  justify-content: center;
+  justify-content: space-evenly;
   align-items: center;
 }
 
@@ -432,12 +440,14 @@ a{
   align-items: center;
 }
 .article__adress > img{
-  width: 0.7em;
+  width: 1.3em;
 }
 .article__adress > p{
   margin-block-start: 1em;
   margin-left: 5px;
   font-size: 0.5rem;
+  padding: 0 1em 0 0;
+  width: 10em;
 }
 article > div {
   display: flex;
@@ -637,7 +647,9 @@ footer nav img {
   }
 
   aside {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
     width: 25%;
     height: 100vh;
     position: sticky;
@@ -659,10 +671,25 @@ footer nav img {
     font-weight: 700;
   }
   aside nav{
-    height: 100%;
     display: flex;
     flex-direction: column;
     gap: 1em;
+  }
+  #aside__user{
+    display: flex;
+  }
+  #aside__user > img{
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  #aside__user > a{
+    font-size: 0.8rem;
+  }
+  aside > div > a{
+    padding: 2em 0 0;
+    font-size: 0.8rem;
   }
   footer {
     display: none;
@@ -709,21 +736,31 @@ footer nav img {
   }
 
   .article__info {
+    flex-direction: column;
+    padding:  1em 0 0 2em;
     width: auto;
     min-width: 0;
-    align-self: stretch;
-    height: 0;                   /* contributes nothing to the row height... */
-    min-height: 100%;            /* ...but fills the row, i.e. the image height */
-    overflow: hidden;
-    /* keeps the fade-out mask from the base styles */
+    justify-content: space-between;
+    align-self: stretch;         /* fills the row (at least the image height) */
   }
 
-  .article__info:has(.leer:checked) {
-    height: auto;
+  /* El texto ocupa el espacio que sobra al lado de la imagen (flex-basis 0 = no
+     empuja la altura de la fila) y se recorta; los likes nunca se recortan */
+  .article__contenido {
+    flex: 1 1 0;
     min-height: 0;
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
+    height: auto;
+    flex-direction: column;
+  }
+
+  .article__info:has(.leer:checked) .article__contenido {
+    flex: none;
+  }
+  .article__icon__container{
+    padding: 0;
+    width: auto;        /* ya no ocupa todo el ancho */
+    margin-left: auto;  /* empuja idea y guardar al extremo derecho */
+    gap: 0.5em;
   }
 
   .article__perfil {
@@ -731,8 +768,11 @@ footer nav img {
     padding: 0 0.5em 0;
   }
   .article__likes{
-    padding: 0;
-    max-width: 10vw;
+    padding: 0 0 0 0.6em;
+    width: 100%;       /* ocupa todo el ancho para que margin-left:auto empuje a la derecha */
+    max-width: 100%;
+    flex-direction: row;
+    justify-content: end;
   }
   .popup__card{
     width: 50vw;
@@ -749,6 +789,3 @@ footer nav img {
   .article__likes .crear_button { margin: 0; }
   .toggle { padding: 0 0.2em; }
 }
-
-/* clip evita que el texto plegado se desplace solo al coger el foco */
-.article__info:not(:has(.leer:checked)) { overflow: clip; }
