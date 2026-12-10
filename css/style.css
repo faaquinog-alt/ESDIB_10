@@ -35,6 +35,10 @@ input{
 #articles{
   margin-top: 5em;
 }
+.hora{
+  color:gray;
+  font-size: 0.8em;
+}
 /* --- POPUP --- */
 .popup {
   position: fixed;
@@ -437,7 +441,8 @@ article > :nth-child(1) {
   padding: 1.5em 2em 0 1em;
   cursor: pointer;
   position: relative;
-  font-size: 0.8rem;
+  line-height: 1.5em;
+  font-size: 1rem;
 }
 
 .article__likes {
