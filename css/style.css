@@ -417,6 +417,7 @@ article > :nth-child(1) {
 .article__info:has(.leer:checked) .article__contenido {
   height: auto;
   overflow: visible;
+  mask: none;
 }
 
 .article__perfil {
@@ -790,6 +791,8 @@ footer nav img {
     min-height: 0;
     height: auto;
     flex-direction: column;
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
 
   .article__info:has(.leer:checked) .article__contenido {
