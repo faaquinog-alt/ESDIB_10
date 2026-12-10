@@ -26,6 +26,7 @@ p{
   margin-block-start: 0.2em;
 }
 hr{
+  border-color: lightgray;
 }
 input{
   border: none;
@@ -181,7 +182,7 @@ header img {
   height: 2em;
   background-color: rgb(251, 251, 251);
   border-radius: 100vw;
-  box-shadow: inset 0 0 10px #acc4d4;
+  box-shadow: inset 0 0 10px #e6f5ff;
 }
 #header_lupa {
   width: 1em;
@@ -381,6 +382,9 @@ article {
 
 .con__evento{
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 article > :nth-child(1) {
@@ -638,9 +642,16 @@ footer nav {
 }
 
 footer nav a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
   opacity: 0.6;
+  font-size: 0.8em;
+  color: black;
 }
+
 
 footer nav img {
   display: block;
@@ -672,7 +683,9 @@ footer nav img {
     height: 100vh;
     position: sticky;
     top: 0;
-    padding: 8em 1em 0;
+    padding: 8em 0 0 1em;
+    margin-right: 3em;
+    border-right: 2px solid lightgray;
   }
   aside a {
     display: flex;
@@ -742,6 +755,9 @@ footer nav img {
   }
 
   /* MAIN DESKTOP*/
+  #articles{
+    padding: 0 7em 0 0;
+  }
   article {
     display: grid;
     grid-template-columns: 45% 1fr;
@@ -795,6 +811,10 @@ footer nav img {
   .popup__card{
     width: 50vw;
   }
+  .con__evento{
+  display: flex;
+  flex-direction: row;
+}
 }
 
 /* --- AJUSTES MÓVIL: que no se corten CREAR ni ASISTIR --- */
