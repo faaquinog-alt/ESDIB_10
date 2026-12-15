@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEM·Diseñadores y Artistas en Mallorca</title>
+    <link rel="icon" href="assets/iconos/mem_logo.svg">
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/index.js" defer></script>
+  </head>
+  <body>
+    <div class="popup" id="popup">
+      <a class="popup__fondo" href="#cerrar" aria-label="Cerrar" tabindex="-1"></a>
+      <div class="popup__card">
+        <div>
+          <a href="#cerrar" aria-label="Cerrar"><img class="popup__arrow" src="assets/iconos/arrow_icon.svg" alt=""></a>
+          <hr>
+        </div>
+        <div class="popup__inputs">
+          <div class="dropimage__container">
+            <img class="popup__img" src="assets/iconos/img_icon.svg" alt="">
+            <button>SELECCIONAR DEL DISPOSITIVO</button>
+            <button>O<br>HACER FOTO</button>
+          </div>
+          <textarea id="name" name="name" placeholder="cuerpo de texto" rows="3"></textarea>
+          <div class="popup__checkboxes"><input type="checkbox" id="scales" name="scales" checked />EVENTO</div>
+          <input style="margin: 0.5em 0 0;" type="text" id="name" name="name" required minlength="4" maxlength="8" size="10" placeholder="Ubicación: seleccionar desde google maps" />
+          <div class="popup__tags">
+            ETIQUETAS <strong>+</strong>
+            <div class="etiqueta"></div>
+          </div>
+          <a href="#cerrar" class="popup__publicar crear_button">PUBLICAR</a>
+        </div>
+      </div>
+    </div>
+    <header>
+      <a href="index.html"><img src="assets/iconos/mem_logo.svg" alt="Logo de la web MEM" /></a>
+      <div id="searchBar">
+        <img id="header_lupa" src="assets/iconos/lupa_icon.svg" alt="" />
+        <input type="search" placeholder="Buscar" aria-label="Buscar" />
+      </div>
+      <div id="iconos__header">
+        <a href="#popup" class="crear_button">CREAR</a>
+      </div>
+    </header>
+  
+      
+    <main>
+            <aside>
+      <nav aria-label="Principal">
+        <a href="index.html"><img src="assets/iconos/home_icon.svg" alt="" /><span>Para ti</span></a>
+        <a href="conecta.html" class="pagina_actual" aria-current="page"><img src="assets/iconos/comunity_icon.svg" alt="" /><span>Conecta</span></a>
+        <a href="eventos.html"><img src="assets/iconos/events_icon.svg" alt="" /><span>Eventos</span></a>
+        <a href="proyectos.html"><img src="assets/iconos/projects_icon.svg" alt="" /><span>Proyectos</span></a>
+      </nav>
+      <div>
+        <div id="aside__user">
+          <img src="assets/images/profile_pic1.webp" alt=""><a href="userpage/user_page.html">@USERNAME</a>
+        </div>
+        <a href="Sobre-nos.html"><strong>Sobre Nosotros</strong></a>
+        <a href="index.html"><strong>MEM 2026 ?</strong></a>
+      </div>
+      </aside>
+      <div id="articles">
+      <h2>CONECTA</h2>
+      <hr>
+      
+      </div>
+    </main>
+    <footer>
+      <nav aria-label="Principal">
+        <a href="index.html"  aria-label="Para ti"><img src="assets/iconos/home_icon.svg" alt="" />Para ti</a>
+        <a href="conecta.html" class="pagina_actual" aria-current="page" aria-label="Conecta"><img src="assets/iconos/comunity_icon.svg" alt="" />Conecta</a>
+        <a href="eventos.html" aria-label="Eventos"><img src="assets/iconos/events_icon.svg" alt="" />Eventos</a>
+        <a href="proyectos.html" aria-label="Proyectos"><img src="assets/iconos/projects_icon.svg" alt="" />Proyectos</a>
+        <a href="userpage/user_page.html"><img class="footer__user" src="assets/images/profile_pic2.webp" alt=""></a>
+      </nav>
+    </footer>
+    
+  </body>
+</html>

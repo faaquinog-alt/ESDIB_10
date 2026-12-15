@@ -1,0 +1,14 @@
+#articles > div{
+    display: flex;
+    align-items: center;
+    padding: 0 1.5em;
+}
+
+#articles > p{
+    padding: 0 1.5em;
+}
+
+#articles > div > img{
+    width: 5em;
+    border-radius: 50%;
+}
