@@ -1,13 +1,13 @@
 .sobre-nos { background: #fff; }
-.sobre-nos > main { padding-top: 7.3em; }
-.sobre-nos aside { position: fixed; top: 7.3em; bottom: 1em; width: 18%; border-right: 1px solid #aaa; padding: 1em 2em; }
+.sobre-nos > main { display:grid; grid-template-columns: minmax(190px, 22%) minmax(0, 1fr); justify-content:stretch; align-items:start; gap:3rem; padding:7.3em 3% 0; }
+.sobre-nos aside { position:sticky; top:7.3em; width:auto; height:calc(100vh - 7.3em); border-right:1px solid #aaa; padding:1em 1.25em 1em 0; margin:0; }
 .sobre-nos aside nav { display: flex; flex-direction: column; gap: 2em; }
 .sobre-nos aside nav a { display: flex; align-items: center; gap: 1em; color: #111; text-decoration: none; font-size: 1.15em; }
 .sobre-nos aside nav img { width: 1.5em; }
 .sobre-nos #aside__user { display:flex; align-items:center; gap: .8em; margin: 6em 0 1.5em; }
 .sobre-nos #aside__user img { width: 2em; height: 2em; border-radius:50%; object-fit:cover; }
 .sobre-nos aside > div > a { display:block; color:#555; text-decoration:none; margin:.8em 0; }
-.sobre-nos__contenido { margin: 0 5% 2em 24%; }
+.sobre-nos__contenido { min-width:0; margin:0 5% 2em 0; }
 .sobre-nos__contenido h1 { margin: 0; font-size: 1.6em; }
 .sobre-nos__contenido > hr { margin: .4em 0 1.5em; }
 .sobre-nos__hero, .sobre-nos__retrato { background:#d8d8d8; }
@@ -18,7 +18,7 @@
 .sobre-nos__logo { display:block; width:12em; height:4em; object-fit:contain; margin:2em auto 0; }
 .sobre-nos__mobile-nav { display:none; }
 @media (max-width: 700px) {
- .sobre-nos > main { padding-top:5em; }
+ .sobre-nos > main { display:block; padding:5em 0 4em; }
  .sobre-nos aside { display:none; }
  .sobre-nos__contenido { margin:1em 6%; }
  .sobre-nos__contenido h1 { font-size:1.3em; }
