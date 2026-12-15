@@ -32,7 +32,71 @@ document.querySelectorAll('article').forEach((articulo) => {
 
 const textarea = document.querySelector('.popup__inputs textarea');
 
-textarea.addEventListener('input', () => {
-  textarea.style.height = 'auto';
-  textarea.style.height = textarea.scrollHeight + 'px';
+if (textarea) {
+  textarea.addEventListener('input', () => {
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+  });
+}
+
+// Panel desplegable de búsqueda según el wireframe del proyecto.
+document.querySelectorAll('#searchBar').forEach((searchBar) => {
+  const input = searchBar.querySelector('input[type="search"]');
+  if (!input) return;
+
+  const panel = document.createElement('section');
+  panel.className = 'search-panel';
+  panel.hidden = true;
+  panel.setAttribute('aria-label', 'Sugerencias de búsqueda');
+  panel.innerHTML = `
+    <div class="search-panel__tags" aria-label="Etiquetas recomendadas"></div>
+    <h2>Usuarios</h2>
+    <ul class="search-panel__users"></ul>`;
+  searchBar.append(panel);
+  input.setAttribute('aria-expanded', 'false');
+
+  const tags = ['Ilustración', 'Logo', 'Identidad'];
+  const users = [
+    { name: '@Name', image: 'assets/images/profile_pic1.webp' },
+    { name: '@Tsez_art', image: 'assets/images/profile_pic2.webp' },
+    { name: '@MUHLMEN', image: 'assets/images/profile_pic1.webp' },
+    { name: '@Artista', image: 'assets/images/profile_pic2.webp' },
+    { name: '@Diseñador', image: 'assets/images/profile_pic1.webp' },
+    { name: '@MEM', image: 'assets/images/profile_pic2.webp' },
+  ];
+  const pathPrefix = location.pathname.toLowerCase().includes('/userpage/') ? '../' : '';
+  const tagList = panel.querySelector('.search-panel__tags');
+  tags.forEach((tag) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = tag;
+    button.addEventListener('click', () => { input.value = tag; input.focus(); render(); });
+    tagList.append(button);
+  });
+
+  const userList = panel.querySelector('.search-panel__users');
+  function render() {
+    const query = input.value.trim().toLocaleLowerCase('es');
+    userList.replaceChildren();
+    users.filter((user) => !query || user.name.toLocaleLowerCase('es').includes(query))
+      .forEach((user) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `${pathPrefix}userpage/user_page.html`;
+        const avatar = document.createElement('img');
+        avatar.src = pathPrefix + user.image;
+        avatar.alt = '';
+        const name = document.createElement('span');
+        name.textContent = user.name;
+        link.append(avatar, name);
+        row.append(link);
+        userList.append(row);
+      });
+  }
+  const open = () => { panel.hidden = false; input.setAttribute('aria-expanded', 'true'); render(); };
+  const close = () => { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+  input.addEventListener('focus', open);
+  input.addEventListener('input', open);
+  input.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); input.blur(); } });
+  document.addEventListener('pointerdown', (event) => { if (!searchBar.contains(event.target)) close(); });
 });

@@ -1,8 +1,8 @@
 .sobre-nos { background: #fff; }
 .sobre-nos > main { display:grid; grid-template-columns: minmax(190px, 22%) minmax(0, 1fr); justify-content:stretch; align-items:start; gap:3rem; padding:7.3em 3% 0; }
 .sobre-nos aside { position:sticky; top:7.3em; width:auto; height:calc(100vh - 7.3em); border-right:1px solid #aaa; padding:1em 1.25em 1em 0; margin:0; }
-.sobre-nos aside nav { display: flex; flex-direction: column; gap: 2em; }
-.sobre-nos aside nav a { display: flex; align-items: center; gap: 1em; color: #111; text-decoration: none; font-size: 1.15em; }
+.sobre-nos aside nav { display: flex; flex-direction: column; gap: 1em; }
+.sobre-nos aside nav a { display: flex; align-items: center; gap: 1em; color: #222; text-decoration: none; font-size: 1em; }
 .sobre-nos aside nav img { width: 1.5em; }
 .sobre-nos #aside__user { display:flex; align-items:center; gap: .8em; margin: 6em 0 1.5em; }
 .sobre-nos #aside__user img { width: 2em; height: 2em; border-radius:50%; object-fit:cover; }
