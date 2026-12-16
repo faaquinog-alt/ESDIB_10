@@ -1,0 +1,35 @@
+.sobre-nos { background: #fff; }
+.sobre-nos > main { display:grid; grid-template-columns: minmax(190px, 22%) minmax(0, 1fr); justify-content:stretch; align-items:start; gap:3rem; padding:7.3em 3% 0; }
+.sobre-nos aside { position:sticky; top:7.3em; width:auto; height:calc(100vh - 7.3em); border-right:1px solid #aaa; padding:1em 1.25em 1em 0; margin:0; }
+.sobre-nos aside nav { display: flex; flex-direction: column; gap: 1em; }
+.sobre-nos aside nav a { display: flex; align-items: center; gap: 1em; color: #222; text-decoration: none; font-size: 1em; }
+.sobre-nos aside nav img { width: 1.5em; }
+.sobre-nos #aside__user { display:flex; align-items:center; gap: .8em; margin: 6em 0 1.5em; }
+.sobre-nos #aside__user img { width: 2em; height: 2em; border-radius:50%; object-fit:cover; }
+.sobre-nos aside > div > a { display:block; color:#555; text-decoration:none; margin:.8em 0; }
+.sobre-nos__contenido { min-width:0; margin:0 5% 2em 0; }
+.sobre-nos__contenido h1 { margin: 0; font-size: 1.6em; }
+.sobre-nos__contenido > hr { margin: .4em 0 1.5em; }
+.sobre-nos__hero, .sobre-nos__retrato { background:#d8d8d8; }
+.sobre-nos__hero { width:100%; height:min(38vw, 335px); }
+.sobre-nos__cuerpo { display:grid; grid-template-columns: 2fr 1fr; gap:2em; margin-top:1.2em; font-size:.85em; line-height:1.5; }
+.sobre-nos__cuerpo p { margin:0 0 1.5em; }
+.sobre-nos__retrato { min-height:335px; }
+.sobre-nos__logo { display:block; width:12em; height:4em; object-fit:contain; margin:2em auto 0; }
+.sobre-nos__mobile-nav { display:none; }
+@media (max-width: 700px) {
+ .sobre-nos > main { display:block; padding:5em 0 4em; }
+ .sobre-nos aside { display:none; }
+ .sobre-nos__contenido { margin:1em 6%; }
+ .sobre-nos__contenido h1 { font-size:1.3em; }
+ .sobre-nos__hero { height: min(52vw, 220px); margin:1.5em 0; }
+ .sobre-nos__cuerpo { display:grid; grid-template-columns: 1fr 1.2fr; gap:1em; }
+ .sobre-nos__cuerpo section { display:contents; }
+ .sobre-nos__cuerpo p { grid-column:1 / -1; }
+ .sobre-nos__cuerpo p:nth-child(4), .sobre-nos__cuerpo p:nth-child(5) { grid-column:2; }
+ .sobre-nos__retrato { grid-column:1; grid-row:3 / span 2; min-height:200px; }
+ .sobre-nos__logo { display:none; }
+ .sobre-nos__mobile-nav { position:fixed; display:flex; align-items:center; justify-content:space-around; bottom:0; left:0; width:100%; padding:.6em; background:#fff; box-shadow:0 -2px 8px #ddd; }
+ .sobre-nos__mobile-nav img { width:1.7em; height:1.7em; }
+ .sobre-nos__mobile-nav span { width:2em; height:2em; border-radius:50%; background:#ddd; }
+}
