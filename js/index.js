@@ -100,3 +100,38 @@ document.querySelectorAll('#searchBar').forEach((searchBar) => {
   input.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); input.blur(); } });
   document.addEventListener('pointerdown', (event) => { if (!searchBar.contains(event.target)) close(); });
 });
+
+// Hero: al pulsar CREA / EXPLORA / CONOCE se muestra su texto y se ocultan los otros botones.
+// Al volver a pulsar el mismo botón, todo vuelve al estado inicial.
+const heroBotones = {
+  crea: document.getElementById("hero_crea"),
+  explora: document.getElementById("hero_explora"),
+  conoce: document.getElementById("hero_conoce"),
+};
+const heroTextos = {
+  crea: document.getElementById("fadein_crea"),
+  explora: document.getElementById("fadein_explora"),
+  conoce: document.getElementById("fadein_conoce"),
+};
+const fadein_text = document.getElementById("fadein_text");
+let heroActivo = null;
+
+function actualizarHero() {
+  Object.keys(heroBotones).forEach((clave) => {
+    const esActivo = clave === heroActivo;
+    // Con uno activo, los otros dos botones se ocultan; el activo sigue visible
+    heroBotones[clave].classList.toggle("ocultar_texto", heroActivo !== null && !esActivo);
+    // Solo se muestra el texto del botón activo. Al cerrar no se toca,
+    // para que el texto siga visible mientras se desvanece.
+    if (heroActivo !== null) heroTextos[clave].classList.toggle("oculto", !esActivo);
+  });
+  fadein_text.classList.toggle("texto_dentro", heroActivo !== null);
+  fadein_text.classList.toggle("texto_fuera", heroActivo === null);
+}
+
+Object.entries(heroBotones).forEach(([clave, boton]) => {
+  boton.addEventListener("click", () => {
+    heroActivo = heroActivo === clave ? null : clave;
+    actualizarHero();
+  });
+});
